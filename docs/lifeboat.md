@@ -66,8 +66,9 @@ The cluster today depends on the internet in ways that only show when it is gone
 - [ ] Charts come from public Helm repos and images from Docker Hub and ghcr.io. A pod that moves
       to another node offline cannot pull its image. Add a local registry (Zot or Harbor) as a
       pull-through mirror in each node's `/etc/rancher/rke2/registries.yaml`.
-- [ ] Time: the firewall already serves NTP to the cluster; a USB GPS receiver on it would keep
-      the time right with no internet (etcd and TLS both break on clock drift).
+- [ ] Time: the firewall already serves NTP to the cluster and, since 2026-12-18, the AI box; a USB
+      GPS receiver on it would keep the time right with no internet (etcd and TLS both break on
+      clock drift).
 - [ ] RKE2 certificates last a year and renew when RKE2 restarts within 90 days of expiry;
       note the expiry date in the paper binder.
 - [ ] `local-path` keeps each volume on one disk with no copy. Keep a second copy of the library
@@ -83,8 +84,10 @@ The cluster today depends on the internet in ways that only show when it is gone
       45 minutes.
 - [ ] AI box BIOS: power on after AC loss, so it starts again when the UPS outlets come back (needs a
       monitor and keyboard; check that it gets through start-up on its own).
-- [ ] UPS battery: probably the original from mid-2022, and no self-test has ever been recorded. Run
-      one at a quiet time (a weak battery can drop everything on the UPS during the test).
+- [x] UPS battery quick self-test passed (2026-12-18). The battery is probably the original from
+      mid-2022; the UPS ran the load on battery for about 6 seconds and nothing lost power. A quick
+      test doesn't prove the full runtime, so repeat it every few months, at a quiet time (a weak
+      battery can drop everything on the UPS during the test).
 - [ ] Measure what each box draws (plug-in watt meter); a power station + solar panel for the
       phone/laptop/radio tier. The cluster is the first thing to switch off.
 - [ ] Hand-crank AM/FM/NOAA weather radio; Meshtastic LoRa radios for texting with no towers;

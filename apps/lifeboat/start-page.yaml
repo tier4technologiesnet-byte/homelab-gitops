@@ -57,12 +57,12 @@ data:
       <div class="grid">
         <a class="card" href="http://10.27.28.203/" data-check="http://10.27.28.203/">
           <h2><span class="dot"></span>Offline library</h2>
-          <p>Medicine, survival and water guides, iFixit repairs, DIY, cooking, gardening, car and radio Q&amp;A, travel guides, Wikibooks.</p>
+          <p>Medicine, survival and water guides, iFixit repairs, DIY, cooking, gardening, car and radio Q&amp;A, travel guides, Wikibooks, Project Gutenberg's classic books.</p>
           <div class="addr">10.27.28.203 · cluster</div>
         </a>
         <a class="card" href="http://10.27.27.10:8888/" data-check="http://10.27.27.10:8888/">
-          <h2><span class="dot"></span>Offline Wikipedia</h2>
-          <p>All of English Wikipedia, text only.</p>
+          <h2><span class="dot"></span>Offline library on the AI box</h2>
+          <p>All of English Wikipedia (text only), a copy of the library above except Gutenberg, and computer help: Server Fault, Super User, Ask Ubuntu, Linux and networking Q&amp;A, programming docs. Works with the cluster switched off.</p>
           <div class="addr">10.27.27.10:8888 · AI box</div>
         </a>
         <a class="card" href="http://10.27.27.10/" data-check="http://10.27.27.10/">
@@ -94,7 +94,7 @@ data:
             <li><b>Works:</b> every card above (except Claude itself), on any device on the home network or Wi-Fi.</li>
             <li><b>Doesn't:</b> Claude, the phone app, cloud accounts, email. The cluster keeps running what it has but takes no new changes (they come from GitHub).</li>
             <li><b>On your phone:</b> Organic Maps and Kiwix with downloaded files work with no network at all; GPS does not need the internet.</li>
-            <li><b>Power:</b> keep the firewall, switch and Wi-Fi on first, then the AI box, then the cluster. A phone and the paper binder outlast all of it.</li>
+            <li><b>Power:</b> keep the firewall, switch and Wi-Fi on first, then the AI box, then the cluster. The AI box shuts itself down when the UPS battery runs low. A phone and the paper binder outlast all of it.</li>
           </ul>
         </div>
       </section>

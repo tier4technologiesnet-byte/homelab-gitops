@@ -18,7 +18,7 @@ Three tiers, built from the most durable up:
 | --- | --- | --- |
 | Start page | http://10.27.28.202 | cluster, `apps/lifeboat/start-page.yaml` |
 | Offline library | http://10.27.28.203 | cluster, `apps/lifeboat/library.yaml` (books listed in its `zims.txt`) |
-| Offline Wikipedia (text) | http://10.27.27.10:8888 | AI box, kiwix-serve container (the same file is also in the cluster library) |
+| Offline library on the AI box | http://10.27.27.10:8888 | AI box, kiwix-serve container: Wikipedia's text, a copy of every cluster book except Gutenberg, and a computer-help shelf (since 2026-12-18) |
 | Offline AI chat | http://10.27.27.10 | AI box, Open WebUI + Ollama |
 | Read-aloud page | http://10.27.27.12:8765 | laptop, `C:\dev\read-aloud\follow` |
 
@@ -42,6 +42,13 @@ existing firewall rules; nothing new had to be opened for the cluster.
       library by shelf (medical, repair, survival, food, garden, radio, travel, books), reads
       the best page and gives its link; medical questions prefer the medical encyclopedia.
       "Offline Wikipedia" still reads the AI box's own copy, so it works with the cluster off.
+- [x] AI box keeps its own library (2026-12-18). The cluster is switched off before the AI box, so
+      the AI box now holds a copy of every cluster book except Gutenberg (17 GB, copied over the home
+      network), plus a computer-help shelf the cluster doesn't have (Server Fault, Super User, Ask
+      Ubuntu, Unix & Linux, Network Engineering, the Arch wiki, DevDocs for PowerShell, Python, Bash,
+      Docker, Kubernetes, Git, nginx; 10 GB). The chat's Offline Library tool reads the AI box first
+      and the cluster only for Gutenberg; claude-local has the same search as its `library` tool.
+      These copies don't update themselves; the cluster's do.
 
 **Phase 2: maps and directions**
 - [x] Phones: Organic Maps with the home state and its neighbours downloaded (2026-11-10).
@@ -64,14 +71,32 @@ The cluster today depends on the internet in ways that only show when it is gone
 - [ ] RKE2 certificates last a year and renew when RKE2 restarts within 90 days of expiry;
       note the expiry date in the paper binder.
 - [ ] `local-path` keeps each volume on one disk with no copy. Keep a second copy of the library
-      on an external drive (the 4 TB Seagate, once triaged).
+      on an external drive (the 4 TB Seagate, once triaged). Partly covered since 2026-12-18: the
+      AI box holds a copy of every book except Gutenberg.
 
 **Phase 4: power, radio, drill**
+- [x] The AI box shuts itself down cleanly when the UPS runs low (2026-12-18). It shares the APC
+      Back-UPS XS 1500M with the firewall and watches it through the firewall's NUT server (watch-only
+      user, one firewall rule). At low battery (about 2 minutes or 10% left) the AI box shuts down first,
+      then the firewall, which tells the UPS to switch its outlets off; the UPS should turn them back on
+      when the power returns (not tested). At today's load (15%, about 135 W) the battery lasts about
+      45 minutes.
+- [ ] AI box BIOS: power on after AC loss, so it starts again when the UPS outlets come back (needs a
+      monitor and keyboard; check that it gets through start-up on its own).
+- [ ] UPS battery: probably the original from mid-2022, and no self-test has ever been recorded. Run
+      one at a quiet time (a weak battery can drop everything on the UPS during the test).
 - [ ] Measure what each box draws (plug-in watt meter); a power station + solar panel for the
       phone/laptop/radio tier. The cluster is the first thing to switch off.
 - [ ] Hand-crank AM/FM/NOAA weather radio; Meshtastic LoRa radios for texting with no towers;
       GMRS license ($35, no exam, covers family).
 - [ ] Drill: block the internet at the firewall for a day and write down everything that breaks.
+      Partly done 2026-12-18, on the AI box only: rules on the box itself cut it off from the internet
+      and the cluster, twice (about 11 minutes in all). The chat page, claude-local, the library and
+      Wikipedia all kept working, and the chat page and library came back 14 seconds after a restart
+      with no internet or DNS. The assistants mostly searched the library and gave its links; one
+      first-aid question in five on the chat page was answered from the model's memory instead. Not
+      yet tested: a whole day, a full reboot of the AI box, and the rest of the house (firewall,
+      cluster, phones, laptop).
 
 ## Non-digital basics
 

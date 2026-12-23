@@ -34,6 +34,9 @@ prometheus:
               storage: 20Gi
 
 grafana:
+  image:
+    # Security fixes on the same 13.2 line (CVE-2026-88965 and others); drop this once the chart ships it.
+    tag: 13.2.8-distroless
   # The admin login lives in a Secret created outside Git (see README).
   admin:
     existingSecret: grafana-admin
@@ -41,3 +44,9 @@ grafana:
     passwordKey: admin-password
   service:
     type: LoadBalancer
+
+alertmanager:
+  alertmanagerSpec:
+    image:
+      # Fixes GHSA-w5g2-x24w-p3fq (other web pages could read and create alerts); drop once the chart ships it.
+      tag: v0.34.2
